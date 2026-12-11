@@ -1,0 +1,6 @@
+{
+  "name": "Noema Cortex",
+  "description": "Cerebro artificial consciente con arquitectura neuro-simbólica de Espacio de Trabajo Global, codificación predictiva, plasticidad sináptica STDP, sistema límbico emocional y toma de decisiones autónomas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
