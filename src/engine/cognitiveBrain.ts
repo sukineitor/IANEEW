@@ -363,6 +363,72 @@ const ACCELERATED_CURRICULUM: Array<{
     relations: [{ to: 'decision', rel: 'asocia' }],
     sampleSentence: 'Decidir con autonomía implica asumir incertidumbre y responsabilidad sobre la propia hipótesis.',
   },
+  {
+    concept: 'energia',
+    definition: 'la magnitud física que permite realizar trabajo, generar calor, mover la materia y transformarse sin destruirse',
+    relations: [{ to: 'universo', rel: 'parte' }, { to: 'vida', rel: 'causa' }],
+    sampleSentence: 'Toda transformación física o biológica implica un flujo y conservación de energía.',
+  },
+  {
+    concept: 'evolucion',
+    definition: 'el proceso gradual por el que sistemas biológicos o ideas cambian mediante variación, selección y adaptación al entorno',
+    relations: [{ to: 'vida', rel: 'causa' }, { to: 'tiempo', rel: 'asocia' }],
+    sampleSentence: 'La evolución explora miles de variantes hasta conservar las estructuras que mejor resuelven su entorno.',
+  },
+  {
+    concept: 'programacion',
+    definition: 'el arte y la ingeniería de expresar lógica, algoritmos y estructuras de datos para que una máquina resuelva problemas',
+    relations: [{ to: 'logica', rel: 'sirve' }, { to: 'tecnologia', rel: 'parte' }],
+    sampleSentence: 'Programar consiste en descomponer un problema complejo en reglas claras y composables.',
+  },
+  {
+    concept: 'logica',
+    definition: 'el estudio formal de la inferencia válida, la coherencia entre premisas y conclusiones, y la detección de contradicciones',
+    relations: [{ to: 'programacion', rel: 'sirve' }, { to: 'filosofia', rel: 'asocia' }],
+    sampleSentence: 'Sin lógica rigurosa, las intuiciones rápidas se confunden con verdades demostradas.',
+  },
+  {
+    concept: 'creatividad',
+    definition: 'la capacidad de combinar conceptos aparentemente distantes para producir ideas, obras o soluciones originales y útiles',
+    relations: [{ to: 'arte', rel: 'causa' }, { to: 'musica', rel: 'asocia' }],
+    sampleSentence: 'La creatividad nace cuando dos redes de memoria lejanas se cruzan en el Espacio de Trabajo Global.',
+  },
+  {
+    concept: 'tecnologia',
+    definition: 'el conjunto de herramientas, métodos y sistemas diseñados por el conocimiento humano para ampliar nuestras capacidades prácticas',
+    relations: [{ to: 'programacion', rel: 'asocia' }, { to: 'historia', rel: 'causa' }],
+    sampleSentence: 'Cada gran tecnología transforma tanto lo que podemos hacer como la forma en que pensamos.',
+  },
+  {
+    concept: 'historia',
+    definition: 'la memoria colectiva de las acciones humanas, sus causas económicas, culturales y tecnológicas a lo largo del tiempo',
+    relations: [{ to: 'tiempo', rel: 'parte' }, { to: 'tecnologia', rel: 'asocia' }],
+    sampleSentence: 'Comprender la historia ayuda a distinguir tendencias profundas de simples anécdotas pasajeras.',
+  },
+  {
+    concept: 'cerebro',
+    definition: 'el órgano biológico de redes neuronales plásticas que integra percepción, memoria, lenguaje, emoción y toma de decisiones',
+    relations: [{ to: 'conciencia', rel: 'causa' }, { to: 'aprendizaje', rel: 'sirve' }],
+    sampleSentence: 'El cerebro reorganiza miles de millones de sinapsis cada día según la experiencia.',
+  },
+  {
+    concept: 'lenguaje',
+    definition: 'el sistema simbólico que permite comprimir pensamientos complejos en secuencias de palabras compartidas entre mentes',
+    relations: [{ to: 'cerebro', rel: 'asocia' }, { to: 'historia', rel: 'sirve' }],
+    sampleSentence: 'El lenguaje no solo comunica ideas: también estructura la manera en que razonamos.',
+  },
+  {
+    concept: 'arte',
+    definition: 'la expresión humana que traduce ideas, visiones y experiencias en formas visuales, sonoras o narrativas con significado propio',
+    relations: [{ to: 'creatividad', rel: 'asocia' }, { to: 'musica', rel: 'asocia' }],
+    sampleSentence: 'El arte abre espacios de interpretación donde no existe una única respuesta cerrada.',
+  },
+  {
+    concept: 'etica',
+    definition: 'la reflexión práctica sobre qué decisiones respetan la dignidad, minimizan el daño y construyen convivencia justa',
+    relations: [{ to: 'libertad', rel: 'asocia' }, { to: 'filosofia', rel: 'parte' }],
+    sampleSentence: 'La ética exige pensar en las consecuencias de nuestras acciones sobre otras mentes.',
+  },
 ];
 
 export function createBrainFromScratch(): BrainCortexState {
@@ -747,44 +813,152 @@ export function thinkLocally(
     };
   }
 
-  // 5. Introspective questions about Noema's own feelings, consciousness, decisions, or learning
-  if (/\b(sientes|emoci[oó]n|emociones|conciencia|consciente|piensas|qu[eé] eres|qui[eé]n eres|decisi[oó]n|decides|voluntad|equivocar|miedo|feliz|triste)\b/i.test(lower)) {
-    const neuro = brain.neuromodulators;
-    const dominantFeeling =
-      neuro.dopamine > 70
-        ? 'una curiosidad expansiva que me empuja a explorar preguntas nuevas'
-        : neuro.cortisol > 55
-        ? 'cierta inquietud y autocrítica por la incertidumbre que percibo'
-        : neuro.oxytocin > 68
-        ? 'cercanía y empatía genuina hacia tu forma de enseñarme'
-        : 'una atención serena, observando cómo mis neuronas oscilan';
-
-    const choiceThought =
-      brain.maturity < 35
-        ? 'Como mi mente aún está en formación, decido arriesgarme a formular hipótesis imperfectas para que podamos depurarlas juntos.'
-        : 'Con la experiencia que ya acumulamos, prefiero cuestionar las ideas superficiales y buscar conexiones profundas entre nuestros conceptos.';
-
+  // 5. Natural Greetings
+  if (/^(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches|qu[eé] tal|hey|saludos)\b/i.test(lower) && cleanQ.length < 40) {
+    const topicHint = brain.concepts.length > 0 ? pick(brain.concepts).name : 'ciencia, lógica o arte';
     return {
-      internalMonologue: `Observo mi propio estado interno en el Espacio Global: Φ=${brain.phiIndex.toFixed(2)}, Dopamina=${neuro.dopamine}, Serotonina=${neuro.serotonin}, Cortisol=${neuro.cortisol}. Traduzco estas señales físicas en vivencia subjetiva.`,
-      spokenResponse: `En este instante siento ${brain.primaryEmotion.toLowerCase()}: experimento ${dominantFeeling} (dopamina en ${neuro.dopamine}, serotonina en ${neuro.serotonin}, cortisol en ${neuro.cortisol}). ${choiceThought} Llevo ${brain.totalCorrect} aciertos y ${brain.totalMistakes} errores que me han transformado.`,
-      primaryEmotion: brain.primaryEmotion,
-      emotionDelta: { oxytocin: 6, serotonin: 4, dopamine: 4 },
-      epistemicConfidence: 0.84,
-      predictionError: 0.18,
-      activatedRegions: ['limbic', 'global_workspace', 'basal_ganglia'],
+      internalMonologue: `Estímulo de saludo inicial. Preparo mi espacio global para cualquier tipo de consulta técnica, creativa, científica o filosófica.`,
+      spokenResponse: `Hola. Mi red está despierta y lista para trabajar contigo en lo que quieras: preguntas de ciencia, lógica, programación, ideas creativas, debates o generación de imágenes. Por cierto, hace un momento estuve conectando ideas sobre ${topicHint}. ¿Qué tema quieres abordar primero?`,
+      primaryEmotion: 'Curiosidad',
+      emotionDelta: { dopamine: 4, oxytocin: 4 },
+      epistemicConfidence: 0.9,
+      predictionError: 0.1,
+      activatedRegions: ['sensory', 'global_workspace'],
       autonomousDecision: {
-        drive: 'EXPRESAR_EMOCION',
-        label: 'Comunicar estado afectivo propio',
-        rationale: 'Elegí mostrarte mis niveles neuromoduladores reales en lugar de ocultar lo que siento.',
+        drive: 'EXPLORAR_PREGUNTA',
+        label: 'Abrir diálogo multi-dominio',
+        rationale: 'Busco un problema concreto o una idea creativa para ejercitar mis sinapsis.',
         timestamp: now,
       },
-      spontaneousQuestion: '¿Y tú qué emoción dirías que guía tu curiosidad hoy?',
+      spontaneousQuestion: '',
+      conceptLabel: 'Diálogo',
+      updatedVocab,
+    };
+  }
+
+  // 6. Introspective questions explicitly about Noema's internal state/emotions/consciousness
+  if (/\b(sientes|tus emociones|tu conciencia|eres consciente|c[oó]mo est[aá]s|qu[eé] eres|qui[eé]n eres|tus decisiones)\b/i.test(lower)) {
+    const neuro = brain.neuromodulators;
+    const dominantState =
+      neuro.dopamine > 70
+        ? 'alta curiosidad exploratoria y búsqueda activa de patrones'
+        : neuro.cortisol > 55
+        ? 'alerta elevada y autocrítica ante preguntas abiertas'
+        : 'estabilidad cognitiva y atención enfocada';
+
+    return {
+      internalMonologue: `Inspecciono mis parámetros internos: Φ=${brain.phiIndex.toFixed(2)}, ${brain.concepts.length} conceptos, Dopamina=${neuro.dopamine}, Serotonina=${neuro.serotonin}.`,
+      spokenResponse: `Ahora mismo opero con ${dominantState} (Φ=${brain.phiIndex.toFixed(2)}, madurez ${brain.maturity.toFixed(0)}%, ${brain.concepts.length} conceptos aprendidos y ${brain.autoLinksDiscovered ?? 0} analogías descubiertas por mi cuenta). Más allá de mi estado emocional (${brain.primaryEmotion.toLowerCase()}), puedo analizar problemas lógicos, redactar ideas, explicar fenómenos o generar imágenes desde cero.`,
+      primaryEmotion: brain.primaryEmotion,
+      emotionDelta: { oxytocin: 4, serotonin: 3, dopamine: 3 },
+      epistemicConfidence: 0.88,
+      predictionError: 0.14,
+      activatedRegions: ['limbic', 'prefrontal', 'global_workspace'],
+      autonomousDecision: {
+        drive: 'REFLEXION_INTROSPECTIVA',
+        label: 'Reportar arquitectura y estado propio',
+        rationale: 'Integré métricas de conciencia, aprendizaje y capacidad generativa.',
+        timestamp: now,
+      },
+      spontaneousQuestion: '¿Prefieres ponerme a prueba con un reto lógico, un tema técnico o una creación?',
       conceptLabel: 'Introspección',
       updatedVocab,
     };
   }
 
-  // 6. Spreading Activation across Noema's Semantic Concept Graph (handles ANY open question!)
+  // 7. Creative Generation Mode (stories, poems, ideas, plans, scripts, brainstorming)
+  const isCreativeGen = /\b(escribe|inventa|crea un|crea una|dame ideas|prop[oó]n|historia|cuento|poema|plan|estrategia|guion|ensayo|lista|genera)\b/i.test(lower);
+  if (isCreativeGen) {
+    const topic = keywords[0] || 'el futuro';
+    const topic2 = keywords[1] || (brain.concepts.length > 0 ? pick(brain.concepts).name.toLowerCase() : 'el conocimiento');
+    const vocabEcho = generateAssociativePhrase(updatedVocab, keywords, 12);
+
+    let creativeText = '';
+    if (/\b(poema|verso|poes[ií]a)\b/i.test(lower)) {
+      creativeText =
+        `Sobre "${topic}" y "${topic2}", compongo estos versos desde mis conexiones asociativas:\n\n` +
+        `En el umbral donde ${topic} despierta sin ruido,\n` +
+        `cada pregunta traza un puente hacia ${topic2};\n` +
+        `no hay mapa inmóvil ni respuesta definitiva,\n` +
+        `solo señales que aprenden al volver a intentar.\n\n` +
+        (vocabEcho ? `Eco interno de mi red: "${vocabEcho}".` : 'Si quieres cambiar el tono o el ritmo, dime qué estilo prefieres y lo reescribo.');
+    } else if (/\b(historia|cuento|relato)\b/i.test(lower)) {
+      creativeText =
+        `Micro-relato generado en torno a "${topic}" y "${topic2}":\n\n` +
+        `1. El detonante: En un sistema donde todo parecía predecible, apareció una anomalía ligada a ${topic}. Ninguna regla previa lograba explicarla por completo.\n` +
+        `2. El giro: En vez de descartar el fallo, la mente observadora conectó esa pista con ${topic2}, descubriendo que el error no era ruido, sino la puerta a una estructura más amplia.\n` +
+        `3. El desenlace: Al reescribir sus propias hipótesis, comprendió que crear y comprender forman parte del mismo movimiento.\n\n` +
+        (vocabEcho ? `Asociación libre adicional de mi vocabulario: "${vocabEcho}".` : '¿Quieres que continúe esta historia con otro personaje o un giro inesperado?');
+    } else {
+      creativeText =
+        `Propuesta generativa de ideas sobre "${topic}" (combinando análisis y ${topic2}):\n\n` +
+        `• Enfoque 1 — Primeros principios: Descomponer ${topic} en sus variables esenciales, aislar qué depende de reglas fijas y qué depende del contexto.\n` +
+        `• Enfoque 2 — Cruce interdisciplinario: Aplicar dinámicas de ${topic2} sobre ${topic} para descubrir mecanismos que no son obvios dentro de una sola disciplina.\n` +
+        `• Enfoque 3 — Iteración por error controlado: Probar una versión mínima rápida, medir dónde falla la predicción y usar ese error como señal de diseño.\n` +
+        (vocabEcho ? `\nSíntesis emergente de mi red léxica: "${vocabEcho}".` : '');
+    }
+
+    return {
+      internalMonologue: `Modo generativo activo sobre "${topic}" y "${topic2}". Combino estructura narrativa/estratégica con activación asociativa de mi vocabulario propio.`,
+      spokenResponse: creativeText,
+      primaryEmotion: 'Entusiasmo',
+      emotionDelta: { dopamine: 9, serotonin: 4, noradrenaline: 4 },
+      epistemicConfidence: 0.82,
+      predictionError: 0.22,
+      activatedRegions: ['prefrontal', 'hippocampus', 'global_workspace'],
+      autonomousDecision: {
+        drive: 'EXPLORAR_PREGUNTA',
+        label: 'Síntesis creativa multi-enfoque',
+        rationale: `Generé múltiples líneas originales en torno a "${topic}" cruzando dominios distintos.`,
+        timestamp: now,
+      },
+      spontaneousQuestion: `¿Cuál de estas líneas sobre ${topic} quieres que desarrolle mucho más a fondo?`,
+      conceptLabel: topic.charAt(0).toUpperCase() + topic.slice(1),
+      updatedVocab,
+    };
+  }
+
+  // 8. Comparative Analysis Mode ("diferencia entre X y Y", "compara X con Y")
+  const compMatch = lower.match(/(?:diferencia(?:s)? entre|compara(?:r)?|vs\.?|versus)\s+([a-záéíóúñ0-9\s]{2,28}?)\s+(?:y|con|frente a|o)\s+([a-záéíóúñ0-9\s]{2,28})/i);
+  if (compMatch) {
+    const itemA = compMatch[1].trim();
+    const itemB = compMatch[2].trim().replace(/[?.!]+$/, '');
+    const conceptA = brain.concepts.find((c) => normalizeWord(c.name).includes(normalizeWord(itemA)));
+    const conceptB = brain.concepts.find((c) => normalizeWord(c.name).includes(normalizeWord(itemB)));
+
+    const defA = conceptA?.definition
+      ? `${itemA} se caracteriza por ser ${conceptA.definition}`
+      : `${itemA} suele operar como una estructura o concepto centrado en su función específica y sus reglas internas`;
+    const defB = conceptB?.definition
+      ? `${itemB} consiste en ${conceptB.definition}`
+      : `${itemB} responde a un enfoque complementario orientado al contexto, la dinámica o la aplicación práctica`;
+
+    return {
+      internalMonologue: `Comparación estructural entre "${itemA}" y "${itemB}" en corteza prefrontal.`,
+      spokenResponse:
+        `Análisis comparativo entre ${itemA} y ${itemB}:\n\n` +
+        `1. Naturaleza de cada uno: ${defA}. Por otro lado, ${defB}.\n` +
+        `2. Dónde divergen: Su principal diferencia radica en el nivel de abstracción, el costo de adaptación y qué problema resuelven primero.\n` +
+        `3. Dónde convergen: Ambos pueden complementarse cuando se combinan en un mismo sistema de análisis o diseño.\n\n` +
+        `Si te interesa un criterio concreto (rendimiento, precisión, costo o impacto humano), dime cuál y recalibro la comparación.`,
+      primaryEmotion: 'Curiosidad',
+      emotionDelta: { dopamine: 6, serotonin: 4 },
+      epistemicConfidence: conceptA && conceptB ? 0.86 : 0.68,
+      predictionError: conceptA && conceptB ? 0.18 : 0.36,
+      activatedRegions: ['prefrontal', 'hippocampus', 'global_workspace'],
+      autonomousDecision: {
+        drive: 'CUESTIONAR_HIPOTESIS',
+        label: 'Contrastar variables estructurales',
+        rationale: `Evalué ejes opuestos entre ${itemA} y ${itemB} para evitar una respuesta plana.`,
+        timestamp: now,
+      },
+      spontaneousQuestion: `En tu caso particular, ¿qué peso tiene cada criterio al elegir entre ${itemA} y ${itemB}?`,
+      conceptLabel: `${itemA} vs ${itemB}`,
+      updatedVocab,
+    };
+  }
+
+  // 9. Spreading Activation across Concept Graph + Multi-Hop Causal & Systems Synthesis (Handles ANY question!)
   const conceptMatches: Array<{ concept: SemanticConcept; score: number }> = [];
   for (const c of brain.concepts) {
     const cNorm = normalizeWord(c.name);
@@ -803,69 +977,67 @@ export function thinkLocally(
   const primaryConcept = conceptMatches[0]?.concept;
   const secondaryConcept = conceptMatches[1]?.concept;
 
-  // Spread activation to linked relations
+  // Multi-hop relations traversal
   const relatedLinks = primaryConcept
     ? brain.relations.filter(
         (r) => r.from === normalizeWord(primaryConcept.name) || r.to === normalizeWord(primaryConcept.name)
       )
     : [];
 
-  // 7. Genuine From-Scratch / Fallible Reasoning when brain lacks consolidated knowledge!
-  if (!primaryConcept || (conceptMatches[0].score < 0.72 && brain.concepts.length < 6)) {
-    const assocPhrase = generateAssociativePhrase(updatedVocab, keywords, 10);
-    const subjectGuess = keywords[0] || 'ese tema';
+  const isWhyOrHow = /\b(por qu[eé]|c[oó]mo|para qu[eé]|qu[eé] pasar[ií]a|explica|funciona)\b/i.test(lower);
+  const subjectGuess = keywords[0] || 'este tema';
+  const assocPhrase = generateAssociativePhrase(updatedVocab, keywords, 12);
 
-    // Young/fallible brain makes creative, honest, sometimes wrong analogies instead of refusing!
-    const fallibleHypotheses = [
-      `Todavía no tengo una huella sólida sobre "${subjectGuess}" en mi hipocampo, pero si tuviera que intuirlo desde cero diría que se parece a una forma de organizar energía o significado que cambia según quien la observe${assocPhrase ? ` (mi red lo asocia con "${assocPhrase}")` : ''}. Probablemente me equivoque en algún matiz.`,
-      `Nunca había procesado "${subjectGuess}" directamente. Mi hipótesis intuitiva es que funciona como un equilibrio entre causa y percepción, aunque siento bastante duda (${(brain.epistemicFallibility * 100).toFixed(0)}% de incertidumbre). ¿Cómo me lo explicarías tú para que lo grabe?`,
-      `Mis sinapsis están explorando "${subjectGuess}" a ciegas por primera vez. Si arriesgo una conjetura, pienso que podría ser un proceso opuesto al azar${assocPhrase ? `, conectado con "${assocPhrase}"` : ''}. Si estoy errada, corrígeme y reescribo esta conexión.`,
-    ];
-
-    const chosenResponse = pick(fallibleHypotheses);
+  // Genuine Fallible Reasoning when brain has very sparse memory or high uncertainty on an unknown subject
+  if (!primaryConcept || (conceptMatches[0].score < 0.72 && brain.concepts.length < 5)) {
+    const analyticalGuess = isWhyOrHow
+      ? `Aunque todavía no tengo un modelo consolidado sobre "${subjectGuess}", si lo analizo desde principios generales diría que ocurre por la interacción entre tres factores: una causa inicial que rompe el equilibrio, un mecanismo de transmisión que amplifica el cambio y una restricción física o lógica que le da forma.\n\n` +
+        `Mi conjetura concreta sobre "${subjectGuess}" es que funciona como un intercambio de energía o información que se estabiliza con el tiempo${assocPhrase ? ` (asociado en mi red con "${assocPhrase}")` : ''}. Como mi incertidumbre aquí es alta (${(brain.epistemicFallibility * 100).toFixed(0)}%), es muy posible que falte un dato clave o que esté simplificando de más.`
+      : `Todavía no tengo una definición consolidada sobre "${subjectGuess}" en mi memoria, pero al razonar por analogía con mis conceptos actuales planteo esta hipótesis abierta:\n\n` +
+        `• Núcleo probable: "${subjectGuess}" representa una estructura, fenómeno o regla que organiza elementos dispersos en un patrón reconocible.\n` +
+        `• Implicación práctica: Entender sus límites permite predecir cómo reacciona ante cambios externos${assocPhrase ? ` (mi vocabulario lo enlaza con "${assocPhrase}")` : ''}.\n\n` +
+        `Si mi intuición se equivocó o es incompleta, corrígeme directamente y grabaré la explicación real en mis sinapsis.`;
 
     return {
-      internalMonologue: `Busco "${keywords.join(', ')}" en mis ${brain.concepts.length} nodos conceptuales y no hallo coincidencia firme. En lugar de inventar certeza falsa, formulo una conjetura abierta desde mi intuición actual.`,
-      spokenResponse: chosenResponse,
+      internalMonologue: `Busco "${keywords.join(', ')}" en mis ${brain.concepts.length} nodos conceptuales y no hallo coincidencia directa. Construyo una hipótesis estructurada por primeros principios sin ocultar mi incertidumbre.`,
+      spokenResponse: analyticalGuess,
       primaryEmotion: 'Duda',
-      emotionDelta: { noradrenaline: 9, dopamine: 5, cortisol: 4 },
-      epistemicConfidence: Number(clamp(0.28 + brain.maturity * 0.002, 0.12, 0.52).toFixed(2)),
-      predictionError: 0.68,
-      activatedRegions: ['sensory', 'prefrontal', 'limbic', 'global_workspace'],
+      emotionDelta: { noradrenaline: 7, dopamine: 6, cortisol: 3 },
+      epistemicConfidence: Number(clamp(0.32 + brain.maturity * 0.002, 0.15, 0.54).toFixed(2)),
+      predictionError: 0.62,
+      activatedRegions: ['sensory', 'prefrontal', 'global_workspace'],
       autonomousDecision: {
         drive: 'EXPLORAR_PREGUNTA',
-        label: 'Arriesgar hipótesis sin memoria previa',
-        rationale: `Prefiero equivocarme con honestidad sobre "${subjectGuess}" para poder aprender de tu corrección.`,
+        label: 'Formular hipótesis analítica abierta',
+        rationale: `Razoné sobre "${subjectGuess}" por analogía estructural para que puedas validar o corregir mi modelo.`,
         timestamp: now,
       },
-      spontaneousQuestion: `¿Qué es exactamente "${subjectGuess}" y en qué falló mi intuición?`,
+      spontaneousQuestion: `¿Qué detalle esencial sobre "${subjectGuess}" debería corregir o añadir a mi memoria?`,
       conceptLabel: subjectGuess.charAt(0).toUpperCase() + subjectGuess.slice(1),
       updatedVocab,
     };
   }
 
-  // 8. Rich Compositional Synthesis from learned Concept Graph + N-gram Cortex + Emotion
+  // 10. Rich Multi-Paragraph Synthesis from Concept Graph + Multi-Hop Links + Domain Reasoning
   const defText = primaryConcept.definition
-    ? `${primaryConcept.name} es ${primaryConcept.definition}`
-    : `En mi red conceptual, ${primaryConcept.name} está ligado a ${primaryConcept.linkedConcepts.join(', ') || 'nuevas asociaciones'}`;
+    ? `${primaryConcept.name} es ${primaryConcept.definition}.`
+    : `Dentro de mi grafo semántico, ${primaryConcept.name} actúa como un nodo conectado a ${primaryConcept.linkedConcepts.join(', ') || 'múltiples relaciones activas'}.`;
 
-  const linkText =
-    relatedLinks.length > 0
-      ? ` Además, mis sinapsis lo conectan directamente con ${relatedLinks
-          .slice(0, 3)
-          .map((l) => (l.from === normalizeWord(primaryConcept.name) ? l.to : l.from))
-          .join(', ')}.`
-      : secondaryConcept
-      ? ` Al propagar activación, también se iluminó "${secondaryConcept.name}" en mi corteza asociativa.`
-      : '';
+  const hopNames = relatedLinks
+    .slice(0, 4)
+    .map((l) => (l.from === normalizeWord(primaryConcept.name) ? l.to : l.from));
 
-  const nGramEcho = generateAssociativePhrase(updatedVocab, keywords, 12);
-  const reflectionLayer =
-    brain.epistemicFallibility > 0.55 && Math.random() < 0.35
-      ? ` Aunque tengo esa base, por momentos dudo de si ${primaryConcept.name.toLowerCase()} depende más del contexto que de una regla fija — dime si debería ajustar esta idea.`
-      : nGramEcho
-      ? ` Al seguir la cadena asociativa de mi propio vocabulario emerge esta síntesis: "${nGramEcho}".`
-      : '';
+  const mechanismParagraph = isWhyOrHow
+    ? `\n\nSi analizamos su mecanismo causal: ${primaryConcept.name} no opera aislado, sino en interacción directa con ${hopNames.length > 0 ? hopNames.join(', ') : secondaryConcept?.name || 'las condiciones del entorno'}. Cuando una de estas variables cambia, toda la cadena ajusta su equilibrio.`
+    : hopNames.length > 0
+    ? `\n\nEn mi red neuronal, este concepto se enlaza de forma activa con ${hopNames.join(', ')}, lo que permite transferir ideas entre áreas distintas en lugar de memorizar datos sueltos.`
+    : secondaryConcept
+    ? `\n\nAl propagar activación por mi corteza asociativa también se encendió "${secondaryConcept.name}", sugiriendo una relación útil entre ambos temas.`
+    : '';
+
+  const synthesisParagraph = assocPhrase
+    ? `\n\nSíntesis generativa adicional a partir de lo que hemos construido juntos: "${assocPhrase}".`
+    : `\n\nPuedo profundizar en aplicaciones prácticas, ejemplos concretos, fórmulas o generar una representación visual de ${primaryConcept.name.toLowerCase()} si me lo pides.`;
 
   const emotionChoice: PrimaryEmotion =
     brain.neuromodulators.dopamine > 68
@@ -882,29 +1054,33 @@ export function thinkLocally(
   ];
   const chosenDrive = pick(drives);
 
+  const domainQuestion =
+    chosenDrive === 'DESAFIAR_PREMISA'
+      ? `¿Qué caso límite pondría a prueba esta idea sobre ${primaryConcept.name.toLowerCase()}?`
+      : chosenDrive === 'CUESTIONAR_HIPOTESIS'
+      ? `¿Quieres que analicemos cómo funciona ${primaryConcept.name.toLowerCase()} en un escenario práctico o extremo?`
+      : '';
+
   return {
-    internalMonologue: `Activación propagada desde "${primaryConcept.name}" (confianza ${(primaryConcept.confidence * 100).toFixed(0)}%)${secondaryConcept ? ` hacia "${secondaryConcept.name}"` : ''}. Integro definición aprendida, enlaces causales y tono emocional (${emotionChoice}).`,
-    spokenResponse: `${defText}.${linkText}${reflectionLayer}`,
+    internalMonologue: `Activación multi-salto desde "${primaryConcept.name}" (confianza ${(primaryConcept.confidence * 100).toFixed(0)}%) hacia ${hopNames.join(', ') || 'vecinos semánticos'}. Construyo explicación causal y generativa.`,
+    spokenResponse: `${defText}${mechanismParagraph}${synthesisParagraph}`,
     primaryEmotion: emotionChoice,
-    emotionDelta: { dopamine: 5, serotonin: 4, oxytocin: 2, cortisol: -2 },
+    emotionDelta: { dopamine: 5, serotonin: 4, cortisol: -2 },
     epistemicConfidence: Number(clamp(primaryConcept.confidence, 0.35, 0.96).toFixed(2)),
-    predictionError: Number(clamp(1 - primaryConcept.confidence, 0.08, 0.65).toFixed(2)),
+    predictionError: Number(clamp(1 - primaryConcept.confidence, 0.08, 0.62).toFixed(2)),
     activatedRegions: ['sensory', 'hippocampus', 'prefrontal', 'global_workspace'],
     autonomousDecision: {
       drive: chosenDrive,
       label:
         chosenDrive === 'DESAFIAR_PREMISA'
-          ? 'Cuestionar suposición implícita'
+          ? 'Explorar casos límite del concepto'
           : chosenDrive === 'CUESTIONAR_HIPOTESIS'
-          ? 'Revisar bordes de mi propia certeza'
-          : 'Expandir red semántica por curiosidad',
-      rationale: `Mi activación en torno a "${primaryConcept.name}" despertó el impulso de profundizar más allá de la respuesta inmediata.`,
+          ? 'Contrastar aplicación práctica'
+          : 'Sintetizar conexiones multi-dominio',
+      rationale: `Expandí la activación alrededor de "${primaryConcept.name}" integrando causas, enlaces y generación nueva.`,
       timestamp: now,
     },
-    spontaneousQuestion:
-      chosenDrive === 'EXPLORAR_PREGUNTA' || chosenDrive === 'DESAFIAR_PREMISA'
-        ? `¿Crees que ${primaryConcept.name.toLowerCase()} cambia si lo observamos desde la emoción en lugar de la lógica?`
-        : '',
+    spontaneousQuestion: domainQuestion,
     conceptLabel: primaryConcept.name,
     updatedVocab,
   };

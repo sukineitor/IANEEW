@@ -21,6 +21,7 @@ import {
   loadPersistedDialogue,
   savePersistedCortex,
 } from './engine/brainStorage';
+import { speakWithCortexProsody, stopSpeaking } from './engine/voiceCortex';
 import {
   CORTICAL_REGIONS,
   applyNeuromodulatorDelta,
@@ -122,12 +123,43 @@ export default function App() {
   const [isThinking, setIsThinking] = useState(false);
   const [isSleeping, setIsSleeping] = useState(false);
   const [autonomousEnabled, setAutonomousEnabled] = useState(true);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speakingTurnId, setSpeakingTurnId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [isHydrated, setIsHydrated] = useState(false);
 
   const simRef = useRef({ neurons, synapses, spikes, brain });
   simRef.current = { neurons, synapses, spikes, brain };
+
+  const handleStopSpeaking = useCallback(() => {
+    stopSpeaking();
+    setIsSpeaking(false);
+    setSpeakingTurnId(null);
+  }, []);
+
+  const handleSpeakTurn = useCallback((turn: DialogueTurn) => {
+    speakWithCortexProsody(
+      turn.text,
+      turn.emotion,
+      simRef.current.brain.neuromodulators,
+      () => {
+        setIsSpeaking(true);
+        setSpeakingTurnId(turn.id);
+      },
+      () => {
+        setIsSpeaking(false);
+        setSpeakingTurnId(null);
+      }
+    );
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   // Hydrate unbounded memory & visual gallery from IndexedDB on mount
   useEffect(() => {
@@ -263,7 +295,7 @@ export default function App() {
     [triggerRegionBurst]
   );
 
-  const handleSendQuestion = (question: string) => {
+  const handleSendQuestion = (question: string, viaVoice = false) => {
     setErrorMsg(null);
     const now = Date.now();
 
@@ -307,6 +339,9 @@ export default function App() {
       };
 
       setDialogue((prev) => [...prev, brainTurn]);
+      if (voiceEnabled || viaVoice) {
+        handleSpeakTurn(brainTurn);
+      }
 
       setBrain((prev) => {
         const nextNeuro = applyNeuromodulatorDelta(prev.neuromodulators, result.emotionDelta);
@@ -905,6 +940,17 @@ export default function App() {
                 turns={dialogue}
                 isThinking={isThinking}
                 errorMsg={errorMsg}
+                voiceEnabled={voiceEnabled}
+                isSpeaking={isSpeaking}
+                speakingTurnId={speakingTurnId}
+                onToggleVoice={() => {
+                  setVoiceEnabled((v) => {
+                    if (v) handleStopSpeaking();
+                    return !v;
+                  });
+                }}
+                onSpeakTurn={handleSpeakTurn}
+                onStopSpeaking={handleStopSpeaking}
                 onSendQuestion={handleSendQuestion}
                 onConfirmTurn={(id) => handleFeedback(id, true)}
                 onCorrectTurn={(id, corr) => handleFeedback(id, false, corr)}
@@ -920,6 +966,17 @@ export default function App() {
               turns={dialogue}
               isThinking={isThinking}
               errorMsg={errorMsg}
+              voiceEnabled={voiceEnabled}
+              isSpeaking={isSpeaking}
+              speakingTurnId={speakingTurnId}
+              onToggleVoice={() => {
+                setVoiceEnabled((v) => {
+                  if (v) handleStopSpeaking();
+                  return !v;
+                });
+              }}
+              onSpeakTurn={handleSpeakTurn}
+              onStopSpeaking={handleStopSpeaking}
               onSendQuestion={handleSendQuestion}
               onConfirmTurn={(id) => handleFeedback(id, true)}
               onCorrectTurn={(id, corr) => handleFeedback(id, false, corr)}
